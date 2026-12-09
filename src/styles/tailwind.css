@@ -21,3 +21,8 @@
 /* Carpetas fuera de git (propuestas privadas): Tailwind v4 ignora lo que está en .gitignore. */
 @source "../private";
 @source "../pages/propuesta";
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

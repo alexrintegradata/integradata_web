@@ -1,14 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/tailwind.css";
-import HeroDevice from "../components/react/HeroDevice";
+import MarketingHero from "../components/react/MarketingHero";
+import CompetenciasBento from "../components/react/CompetenciasBento";
+import DevSection from "../components/react/DevSection";
+import SaboccTeaser from "../components/react/SaboccTeaser";
 import CaseTeaser from "../components/react/CaseTeaser";
 import MetricGrid from "../components/react/MetricGrid";
-import ServicesGrid from "../components/react/ServicesGrid";
 import ProcessTimeline from "../components/react/ProcessTimeline";
 import AboutCards from "../components/react/AboutCards";
 import FaqAccordion from "../components/react/FaqAccordion";
-import { metrics, services, steps, about, faqs } from "../data/home";
+import { metrics, steps, about, faqs, competencias, queConstruimos, comoDesarrollamos, tecnologias } from "../data/home";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -21,88 +23,12 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout preloadImage="/agua.jpg">
+<BaseLayout>
   <div class="page-glow glow-a"></div>
   <div class="page-glow glow-b"></div>
 
   <main id="contenido">
-    <section id="inicio" class="hero-shell container">
-      <div class="hero-main" data-reveal>
-        <div class="hero-copy">
-          <div class="welcome-pill">Integradata, tu partner tecnológico</div>
-          <h1>
-            Sistematiza
-            <span>tus procesos manuales</span>
-          </h1>
-          <p class="hero-intro">
-            Ayudamos a empresas con procesos manuales desordenados a sistematizar, integrar y automatizar su operación para decidir mejor y crecer más rápido.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href="#contacto">Contactar</a>
-            <a class="btn btn-ghost" href="#servicios">Saber más</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <HeroDevice
-            client:load
-            src="/landing-web.webp"
-            alt="Captura de un dashboard de Integradata en un notebook"
-            width={1600}
-            height={1000}
-          />
-        </div>
-
-        <div class="hero-social">
-          <span class="social-icon" aria-hidden="true">
-            <img class="icon-default" src="/facebook.png" alt="" width="256" height="256" />
-            <img class="icon-hover" src="/facebook_color.png" alt="" width="256" height="256" />
-          </span>
-          <a
-            class="social-icon"
-            href="https://www.linkedin.com/company/integradata-cl/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn de Integradata"
-          >
-            <img class="icon-default" src="/linkedin.png" alt="" width="256" height="256" />
-            <img class="icon-hover" src="/linkedin_color.png" alt="" width="256" height="256" />
-          </a>
-          <a
-            class="social-icon"
-            href="https://www.instagram.com/integradata.cl/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram de Integradata"
-          >
-            <img class="icon-default" src="/instagram.png" alt="" width="256" height="256" />
-            <img class="icon-hover" src="/instagram_color.png" alt="" width="256" height="256" />
-          </a>
-        </div>
-      </div>
-
-      <aside class="hero-side" data-reveal>
-        <img
-          class="hero-water"
-          src="/agua.jpg"
-          alt="Composición visual de flujo de datos"
-          width="2000"
-          height="1121"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <div class="hero-tags">
-          <span>Integración de Datos</span>
-          <span>Pipelines ETL</span>
-          <span>Dashboards KPI</span>
-          <span>Inteligencia de Negocio</span>
-          <span>Automatización</span>
-          <span>Gobierno de Datos</span>
-          <span>Analítica de Crecimiento</span>
-          <span>Insights con IA</span>
-        </div>
-      </aside>
-    </section>
+    <MarketingHero client:load />
 
     <section class="ticker">
       <div class="ticker-track">
@@ -195,16 +121,21 @@ const faqSchema = {
     <section id="servicios" class="section container">
       <div class="section-head" data-reveal>
         <p class="kicker">Qué hacemos</p>
-        <h2>Soluciones para convertir datos en ventaja competitiva</h2>
+        <h2>Seis competencias para ordenar, automatizar y hacer crecer tu operación</h2>
       </div>
-      <ServicesGrid items={services} />
+      <CompetenciasBento client:visible items={competencias} />
+    </section>
+
+    <section id="desarrollo" class="section container">
+      <DevSection client:visible items={queConstruimos} pasos={comoDesarrollamos} tech={tecnologias} />
     </section>
 
     <section id="casos" class="section container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Casos de éxito</p>
-        <h2>Inteligencia artificial que se queda en casa</h2>
+        <p class="kicker">Productos y casos</p>
+        <h2>Lo que ya construimos y está funcionando</h2>
       </div>
+      <SaboccTeaser client:visible />
       <CaseTeaser client:visible />
     </section>
 

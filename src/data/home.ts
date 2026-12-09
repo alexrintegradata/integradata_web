@@ -70,6 +70,12 @@ export const about: InfoCard[] = [
 export type Faq = { q: string; a: string; schema: string };
 export const faqs: Faq[] = [
   {
+    q: "¿Desarrollan software a medida?",
+    a: "Sí. Construimos aplicaciones web y para tablet, integraciones y automatizaciones según tu proceso, y las dejamos funcionando en tu nube o en la nuestra.",
+    schema:
+      "Sí. Integradata desarrolla aplicaciones web y para tablet, integraciones y automatizaciones a medida, y las despliega en la nube del cliente (Azure o Google Cloud) o en la de Integradata."
+  },
+  {
     q: "¿Qué tipo de empresas pueden trabajar con Integradata?",
     a: "Trabajamos con pymes y empresas que tienen procesos manuales, información dispersa y necesidad de mayor control y visibilidad.",
     schema:
@@ -92,4 +98,79 @@ export const faqs: Faq[] = [
     schema:
       "Sí. Diseñamos tableros específicos para gerencia, área comercial, operaciones, RR. HH. y cualquier unidad que requiera seguimiento."
   }
+];
+
+// Competencias principales (portada). Cada una sale de proyectos reales de Integradata.
+export type Competencia = {
+  icon: "code" | "database" | "chart" | "scale" | "brain" | "lifebuoy";
+  title: string;
+  text: string;
+  tags: string[];
+  href?: string;
+  cta?: string;
+  featured?: boolean;
+};
+export const competencias: Competencia[] = [
+  {
+    icon: "code",
+    title: "Desarrollo de software a medida",
+    text: "Aplicaciones web y para tablet que digitalizan procesos completos: formularios, flujos de aprobación, trazabilidad, PDF y dashboard. Del levantamiento a producción, en tu nube o en la nuestra.",
+    tags: ["React", "Next.js", "FastAPI", "PostgreSQL"],
+    href: "#desarrollo",
+    cta: "Cómo desarrollamos",
+    featured: true
+  },
+  {
+    icon: "database",
+    title: "Ingeniería de datos y ETL",
+    text: "Procesos que extraen, limpian y cargan datos desde ERP, CRM, APIs y planillas, y corren solos cada día o en cada cierre.",
+    tags: ["BigQuery", "Dataform", "Dataflow"]
+  },
+  {
+    icon: "chart",
+    title: "Dashboards e inteligencia de negocios",
+    text: "Paneles con una sola versión de la verdad: los indicadores llegan calculados desde la base, sin cuadraturas manuales.",
+    tags: ["Looker Studio", "KPIs"]
+  },
+  {
+    icon: "scale",
+    title: "Conciliación y calidad de datos",
+    text: "Cruzamos registros entre sistemas o con terceros, detectamos diferencias y las dejamos explicadas en reportes de cuadratura.",
+    tags: ["Cuadraturas", "Reglas de negocio"]
+  },
+  {
+    icon: "brain",
+    title: "IA generativa privada",
+    text: "Asistentes que consultan tus documentos y citan la fuente, en la nube o 100 % dentro de tu red.",
+    tags: ["RAG", "On-premise"],
+    href: "/ia-local/",
+    cta: "Ver el caso"
+  },
+  {
+    icon: "lifebuoy",
+    title: "Soporte y evolución continua",
+    text: "Bolsa de horas para operar, corregir y mejorar tus sistemas y procesos de datos mes a mes.",
+    tags: ["Bolsa de horas", "Mejora continua"]
+  }
+];
+
+export const queConstruimos = [
+  { icon: "clipboard", title: "Sistemas de gestión y control", text: "Formularios, aprobaciones por rol, auditoría y reportes en PDF." },
+  { icon: "tablet", title: "Apps para el piso de planta", text: "Registro en tablet junto a la línea, sin papel ni transcripciones." },
+  { icon: "settings", title: "Portales de administración", text: "Mantenedores, cargas masivas de archivos y paneles internos." },
+  { icon: "plug", title: "Integraciones y APIs", text: "Conectamos tus sistemas para eliminar la doble digitación." },
+  { icon: "workflow", title: "Automatización de procesos", text: "Cargas, cierres y notificaciones que corren solos." },
+  { icon: "sparkles", title: "Funciones con IA", text: "Búsqueda en documentos, resúmenes y asistentes dentro de tu app." }
+] as const;
+
+export const comoDesarrollamos = [
+  "Levantamiento con las personas que usan el proceso",
+  "Entregas por etapas, validadas con tus usuarios",
+  "Despliegue en tu nube (Azure o Google Cloud) o en la nuestra",
+  "Manual de usuario y garantía de soporte tras la puesta en marcha"
+];
+
+export const tecnologias = [
+  "React", "Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "BigQuery", "Dataform",
+  "Dataflow", "Looker Studio", "Google Cloud", "Azure", "Firebase", "Docker", "vLLM", "Tailwind CSS"
 ];
