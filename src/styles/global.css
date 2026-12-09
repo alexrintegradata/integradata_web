@@ -326,13 +326,26 @@ body::before {
 }
 
 .hero-main {
-  padding: 54px 52px 52px;
+  padding: 54px 52px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 31rem) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 28px;
+  align-items: center;
 }
 
-.hero-main > :not(.hero-device):not(.hero-social) {
+.hero-copy {
   position: relative;
   z-index: 2;
-  max-width: 460px;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hero-visual {
+  grid-column: 2;
+  grid-row: 1;
+  margin-right: -36px;
+  align-self: center;
 }
 
 .welcome-pill {
@@ -364,7 +377,8 @@ h1 {
 }
 
 .hero-main h1 {
-  max-width: 12ch;
+  max-width: none;
+  font-size: clamp(2.05rem, 4.1vw, 4.5rem);
 }
 
 h1 span {
@@ -385,25 +399,20 @@ h1 span {
   gap: 12px;
 }
 
+/* La imagen trae aire transparente a la izquierda y abajo: se agranda y se recorta con márgenes negativos. */
 .hero-device {
-  position: absolute;
-  right: 8px;
-  bottom: 132px;
-  width: min(56%, 760px);
-  transform: rotate(-8deg);
-  filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.26));
-  border-radius: 18px;
-}
-
-.hero-landing-shot {
-  object-fit: cover;
+  display: block;
+  width: 112%;
+  max-width: none;
+  margin: -2% 0 -14% -6%;
   height: auto;
+  filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.22));
 }
 
 .hero-social {
-  position: absolute;
-  left: 50px;
-  bottom: 42px;
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 28px;
   display: flex;
   gap: 12px;
 }
@@ -1241,11 +1250,12 @@ h1 span {
     min-height: 620px;
   }
 
-  .hero-device {
-    width: min(56%, 550px);
-    right: 8px;
-    bottom: 110px;
-    transform: rotate(-5deg);
+  .hero-shell {
+    grid-template-columns: 2.6fr 1fr;
+  }
+
+  .hero-main {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
   }
 }
 
@@ -1276,8 +1286,21 @@ h1 span {
     min-height: 320px;
   }
 
-  .hero-main > :not(.hero-device):not(.hero-social) {
-    max-width: none;
+  .hero-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .hero-visual {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 18px auto 0;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .hero-social {
+    grid-row: 3;
   }
 
   .hero-main h1 {
@@ -1288,21 +1311,6 @@ h1 span {
   .hero-water {
     inset: 0;
     height: 100%;
-  }
-
-  .hero-device {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    margin-top: 18px;
-    width: 100%;
-    max-width: 640px;
-    transform: none;
-  }
-
-  .hero-social {
-    position: static;
-    margin-top: 18px;
   }
 
   .metric-grid {

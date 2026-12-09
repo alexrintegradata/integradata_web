@@ -1,6 +1,7 @@
-﻿---
+---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/tailwind.css";
+import HeroDevice from "../components/react/HeroDevice";
 import MetricGrid from "../components/react/MetricGrid";
 import ServicesGrid from "../components/react/ServicesGrid";
 import ProcessTimeline from "../components/react/ProcessTimeline";
@@ -26,27 +27,30 @@ const faqSchema = {
   <main id="contenido">
     <section id="inicio" class="hero-shell container">
       <div class="hero-main" data-reveal>
-        <div class="welcome-pill">Integradata, tu partner tecnológico</div>
-        <h1>
-          Sistematiza 
-          <span>tus procesos manuales</span>
-        </h1>
-        <p class="hero-intro">
-          Ayudamos a empresas con procesos manuales desordenados a sistematizar, integrar y automatizar su operación para decidir mejor y crecer más rápido.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="#contacto">Contactar</a>
-          <a class="btn btn-ghost" href="#servicios">Saber más</a>
+        <div class="hero-copy">
+          <div class="welcome-pill">Integradata, tu partner tecnológico</div>
+          <h1>
+            Sistematiza
+            <span>tus procesos manuales</span>
+          </h1>
+          <p class="hero-intro">
+            Ayudamos a empresas con procesos manuales desordenados a sistematizar, integrar y automatizar su operación para decidir mejor y crecer más rápido.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#contacto">Contactar</a>
+            <a class="btn btn-ghost" href="#servicios">Saber más</a>
+          </div>
         </div>
 
-        <img
-          class="hero-device hero-landing-shot"
-          src="/landing-web.webp"
-          alt="Captura de un dashboard de Integradata en un notebook"
-          width="1600"
-          height="1000"
-          decoding="async"
-        />
+        <div class="hero-visual">
+          <HeroDevice
+            client:load
+            src="/landing-web.webp"
+            alt="Captura de un dashboard de Integradata en un notebook"
+            width={1600}
+            height={1000}
+          />
+        </div>
 
         <div class="hero-social">
           <span class="social-icon" aria-hidden="true">
