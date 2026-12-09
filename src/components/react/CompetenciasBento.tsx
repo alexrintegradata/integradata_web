@@ -89,7 +89,7 @@ export default function CompetenciasBento({ items }: { items: Competencia[] }) {
                 {dark && <span className="rounded-full bg-[#2e63df] px-3 py-1 text-xs font-bold">Nuestra especialidad</span>}
               </div>
               <h3 className={cn("!mt-5 !mb-2 font-bold", dark ? "text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight text-white" : "text-xl text-ink")}>{c.title}</h3>
-              <p className={cn("m-0", dark ? "max-w-[46ch] text-lg text-[#b9c8ea]" : "text-muted")}>{c.text}</p>
+              <p className={cn("m-0", dark ? "max-w-[26.7em] text-lg text-[#b9c8ea]" : "text-muted")}>{c.text}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {c.tags.map((t) => (
                   <span key={t} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", dark ? "border border-white/15 bg-white/5 text-[#cfe0ff]" : "bg-[#eef3fd] text-[#1f53cc]")}>

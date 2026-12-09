@@ -20,7 +20,7 @@ export default function SaboccTeaser() {
         <h3 className="!mt-5 text-[clamp(1.7rem,3.2vw,2.6rem)] font-extrabold leading-tight text-[#0b1f4d]">
           SABOCC: control de calidad sin papel
         </h3>
-        <p className="mt-4 mb-0 max-w-[46ch] text-muted">
+        <p className="mt-4 mb-0 max-w-[26.7em] text-muted">
           Boletines con validación automática, aprobación de jefatura, trazabilidad por lote y dashboard. En producción en un laboratorio nutracéutico chileno.
         </p>
         <span className="mt-7 inline-flex items-center gap-2 font-bold text-brand">

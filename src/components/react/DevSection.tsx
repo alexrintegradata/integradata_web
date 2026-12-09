@@ -35,7 +35,7 @@ function Terminal() {
         <span className="size-2.5 rounded-full bg-[#28c840]" />
         <span className="ml-3 text-xs text-[#8ea2cc]">despliegue</span>
       </div>
-      <div className="min-h-[220px] p-5 font-mono text-[0.8rem] leading-7 sm:text-sm" aria-label="Ejemplo de despliegue de una aplicación">
+      <div role="log" aria-label="Ejemplo de despliegue de una aplicación" className="min-h-[220px] p-5 font-mono text-[0.8rem] leading-7 sm:text-sm">
         {lines.slice(0, n).map((l, i) => (
           <motion.div key={i} initial={reduce ? false : { opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} className={l.c}>
             {l.t}
@@ -53,10 +53,10 @@ export default function DevSection({ items, pasos, tech }: { items: typeof Q; pa
       <div className="grid gap-10 p-7 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
           <p className="kicker" style={{ color: "#9fc0ff" }}>Desarrollo personalizado</p>
-          <h2 className="!max-w-[18ch] text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-tight">
+          <h2 className="!max-w-[10.4em] text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-tight">
             Software hecho para tu proceso, no al revés
           </h2>
-          <p className="mt-4 max-w-[52ch] text-lg text-[#b9c8ea]">
+          <p className="mt-4 max-w-[30.2em] text-lg text-[#b9c8ea]">
             Cuando una planilla o un sistema genérico ya no alcanza, construimos la herramienta exacta que tu equipo necesita y la dejamos funcionando.
           </p>
           <ul className="mt-6 mb-0 grid list-none gap-2.5 p-0">

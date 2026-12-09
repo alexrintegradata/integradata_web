@@ -1,6 +1,5 @@
 // Acordeón animado al estilo de los "Accordion" de 21st.dev / shadcn, sin Radix.
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Faq } from "@/data/home";
@@ -43,22 +42,22 @@ export default function FaqAccordion({ items }: { items: Faq[] }) {
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="m-0 px-5 pb-5 text-muted">{f.a}</p>
-                </motion.div>
+            {/* La respuesta siempre está en el HTML (buscadores y lectores de pantalla); se anima con grid-rows. */}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!isOpen}
+              inert={!isOpen || undefined}
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               )}
-            </AnimatePresence>
+            >
+              <div className="overflow-hidden">
+                <p className="m-0 px-5 pb-5 text-muted">{f.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

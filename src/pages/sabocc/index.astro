@@ -10,12 +10,56 @@ import { TabletScreen } from "../../components/react/sabocc/Screens";
 import { referencia, stats, modules, tabs, security } from "../../data/sabocc";
 
 const quien = referencia.nombre ?? `un ${referencia.descripcion}`;
-const title = "SABOCC: software de control de calidad para laboratorios | Integradata";
+const title = "SABOCC: software de control de calidad | Integradata";
 const description =
-  "SABOCC digitaliza los boletines de control de calidad: validación automática, aprobación de jefatura, trazabilidad por lote y dashboard. Software como servicio para laboratorios y plantas en Chile.";
+  "SABOCC digitaliza el control de calidad: boletines con validación automática, aprobación de jefatura, trazabilidad por lote y dashboard. SaaS en Chile.";
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SABOCC",
+    "alternateName": "Sistema Automatizado de Boletines de Control de Calidad",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://integradata.cl/sabocc/",
+    "description": description,
+    "featureList": [
+      "Boletines de control de calidad con validación automática",
+      "Aprobación de jefatura",
+      "Trazabilidad por lote",
+      "Dashboard de calidad",
+      "Uso en tablet",
+      "Auditoría y roles"
+    ],
+    "inLanguage": "es-CL",
+    "provider": {
+      "@type": "Organization",
+      "name": "Integradata",
+      "url": "https://integradata.cl/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://integradata.cl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "SABOCC",
+        "item": "https://integradata.cl/sabocc/"
+      }
+    ]
+  }
+];
 ---
 
-<BaseLayout title={title} description={description} homePrefix="/">
+<BaseLayout title={title} description={description} homePrefix="/" schema={schema}>
   <main id="contenido" class="container" style="padding-top: 14px;">
     <SaboccHero client:load />
 

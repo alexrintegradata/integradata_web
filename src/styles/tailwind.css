@@ -14,7 +14,7 @@
   --color-line: #d8d8d8;
   --color-card: #f3f3f3;
   --color-surface: #f7f7f7;
-  --font-sans: "Manrope", sans-serif;
+  --font-sans: "Manrope", "Manrope Fallback", sans-serif;
   --ease-main: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

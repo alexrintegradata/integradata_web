@@ -21,7 +21,7 @@ export default function SaboccHero() {
             <motion.span {...fade(0)} className="inline-flex items-center gap-2 rounded-full border border-[#cfdaf3] bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#2e63df]">
               <ShieldCheck className="size-3.5" aria-hidden /> SABOCC · Software de control de calidad
             </motion.span>
-            <motion.h1 {...fade(0.1)} className="!mx-auto !mt-6 !max-w-[16ch] text-[clamp(2.3rem,5.6vw,4.8rem)] font-extrabold leading-[1.02] tracking-tight text-[#0b1f4d]">
+            <motion.h1 {...fade(0.1)} className="!mx-auto !mt-6 !max-w-[11.2em] text-[clamp(2.3rem,5.6vw,4.8rem)] font-extrabold leading-[1.02] tracking-tight text-[#0b1f4d]">
               Control de calidad <span className="!inline bg-gradient-to-r from-[#2e63df] to-[#00a3e0] bg-clip-text text-transparent">sin papel</span>, de la materia prima a la liberación.
             </motion.h1>
             <motion.p {...fade(0.2)} className="mx-auto mt-6 max-w-[44rem] text-lg text-[#4b5563]">

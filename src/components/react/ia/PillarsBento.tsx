@@ -37,7 +37,7 @@ export default function PillarsBento({ items }: { items: Pillar[] }) {
                 <Icon className="size-6" aria-hidden />
               </span>
               <h3 className={cn("!mb-2 text-xl font-bold", !!p.span ? "text-white" : "text-ink")}>{p.title}</h3>
-              <p className={cn("m-0 max-w-[40ch]", !!p.span ? "text-[#b9c8ea]" : "text-muted")}>{p.text}</p>
+              <p className={cn("m-0 max-w-[23.2em]", !!p.span ? "text-[#b9c8ea]" : "text-muted")}>{p.text}</p>
             </SpotlightCard>
           </motion.div>
         );

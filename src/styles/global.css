@@ -1,4 +1,14 @@
-﻿:root {
+﻿/* Fuente de respaldo con métricas cercanas a Manrope: evita saltos de diseño cuando carga la fuente web. */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 101%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+:root {
   --bg: #ececec;
   --surface: #f7f7f7;
   --card: #f3f3f3;
@@ -30,7 +40,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", "Manrope Fallback", sans-serif;
   background:
     radial-gradient(58rem 58rem at -12% 28%, rgba(120, 178, 255, 0.23) 0%, rgba(120, 178, 255, 0) 65%),
     radial-gradient(46rem 46rem at 108% 20%, rgba(84, 152, 255, 0.18) 0%, rgba(84, 152, 255, 0) 68%),
@@ -643,7 +653,7 @@ h1 span {
     object-fit 420ms var(--ease-main);
 }
 
-.feature-slide h4 {
+.feature-slide h3 {
   margin-top: 12px;
   font-size: clamp(1.35rem, 3.6vw, 2rem);
   line-height: 1.08;
@@ -718,7 +728,7 @@ h1 span {
   filter: none;
 }
 
-.feature-slide.is-active h4,
+.feature-slide.is-active h3,
 .feature-slide.is-active p,
 .feature-slide.is-active .feature-btn {
   color: #fff;
@@ -821,7 +831,7 @@ h1 span {
     width: calc(100vw - 32px);
   }
 
-  .feature-slide h4 {
+  .feature-slide h3 {
     font-size: 1.45rem;
   }
 }

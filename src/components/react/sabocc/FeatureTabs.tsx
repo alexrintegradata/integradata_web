@@ -29,7 +29,7 @@ export default function FeatureTabs({ items }: { items: typeof TabsData }) {
 
   return (
     <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
-      <div role="tablist" aria-label="Funciones de SABOCC" className="grid gap-2">
+      <div role="tablist" aria-label="Funciones de SABOCC" className="grid content-start gap-2 lg:min-h-[520px]">
         {items.map((t, idx) => {
           const active = idx === i;
           return (
@@ -70,7 +70,7 @@ export default function FeatureTabs({ items }: { items: typeof TabsData }) {
           );
         })}
       </div>
-      <div className="relative rounded-[26px] bg-gradient-to-br from-[#dfe8ff] to-[#f3f6ff] p-3 sm:p-6">
+      <div className="relative flex min-h-[460px] items-center rounded-[26px] bg-gradient-to-br from-[#dfe8ff] to-[#f3f6ff] p-3 sm:min-h-[520px] sm:p-6 [&>*]:w-full">
         <AnimatePresence mode="wait">
           <motion.div
             key={items[i].key}

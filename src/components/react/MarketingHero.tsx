@@ -49,7 +49,7 @@ export default function MarketingHero() {
             </motion.span>
 
             <motion.h1 {...fade(0.08)} className="!mt-6 !max-w-none [container-type:inline-size] text-[clamp(2.3rem,3.8vw,3.9rem)] font-extrabold leading-[1.06] tracking-tight text-[#0b1f4d]">
-              <span className="!block">Convierte tus procesos manuales en</span>
+              <span className="!block">Convierte tus procesos manuales en</span>{" "}
               <span className="relative !block h-[1.2em] overflow-hidden text-[min(1em,9.4cqw)]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span

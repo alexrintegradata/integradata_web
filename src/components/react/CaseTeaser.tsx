@@ -25,7 +25,7 @@ export default function CaseTeaser() {
           <h3 className="!mt-5 text-[clamp(1.7rem,3.2vw,2.6rem)] font-extrabold leading-tight">
             IA generativa on-premise para una organización con información reservada
           </h3>
-          <p className="mt-4 mb-0 max-w-[46ch] text-[#b9c8ea]">
+          <p className="mt-4 mb-0 max-w-[26.7em] text-[#b9c8ea]">
             Estudio empírico de punta a punta: stack open source, pruebas de carga en GPU, capacitación y dimensionamiento del servidor.
           </p>
           <span className="mt-7 inline-flex items-center gap-2 font-bold text-white">

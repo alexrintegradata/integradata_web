@@ -2,8 +2,11 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { competencias } from "../data/home";
 
 interface Props {
+  ogImage?: string;
+  schema?: Record<string, unknown>[];
   title?: string;
   description?: string;
   homePrefix?: string;
@@ -13,15 +16,18 @@ interface Props {
 
 const site = Astro.site ?? new URL("https://integradata.cl");
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL("/landing-web.webp", site).href;
+
 
 const {
-  title = "ETL, dashboards y automatización de datos | Integradata",
-  description = "Sistematizamos procesos manuales con integración ETL, reportería y dashboards. Integradata ayuda a pymes en Chile a decidir con datos confiables.",
+  title = "Software a medida, ETL, dashboards e IA | Integradata",
+  description = "Desarrollamos software a medida, automatizamos datos con ETL y dashboards, y llevamos IA privada a tu empresa. Partner tecnológico en Chile.",
   homePrefix = "",
   preloadImage,
-  noindex = false
+  noindex = false,
+  ogImage: ogImagePath = "/og-integradata.png",
+  schema = []
 } = Astro.props;
+const ogImage = new URL(ogImagePath, site).href;
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -53,6 +59,15 @@ const organizationSchema = {
     email: "contacto@integradata.cl",
     availableLanguage: ["Spanish"]
   },
+  knowsAbout: ["Desarrollo de software a medida", "Ingeniería de datos", "ETL", "Business Intelligence", "Looker Studio", "BigQuery", "IA generativa", "RAG"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios de Integradata",
+    itemListElement: competencias.map((c) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: c.title, description: c.text, areaServed: "CL" }
+    }))
+  },
   sameAs: [
     "https://www.linkedin.com/company/integradata-cl/",
     "https://www.instagram.com/integradata.cl/"
@@ -82,7 +97,9 @@ const organizationSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Tablero y operación sistematizada con Integradata" />
+    <meta property="og:image:alt" content="Integradata: software a medida, datos e IA para empresas" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -95,9 +112,19 @@ const organizationSchema = {
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
     )}
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+    </noscript>
   </head>
   <body>
     <Header homePrefix={homePrefix} />
@@ -121,6 +148,7 @@ const organizationSchema = {
       <span class="wa-float-label">Ventas</span>
     </a>
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    {schema.map((sc) => <script type="application/ld+json" set:html={JSON.stringify(sc)} />)}
     <script is:inline>
       const yearNode = document.querySelector("[data-year]");
       const menuBtn = document.querySelector(".menu-btn");

@@ -10,12 +10,60 @@ import Benchmarks from "../../components/react/ia/Benchmarks";
 import { cliente, stats, pillars, phases, benchmarks, stack } from "../../data/ia-local";
 
 const etiqueta = cliente.nombre ?? "IA generativa local";
-const title = "IA generativa local y on-premise | Caso de estudio | Integradata";
+const title = "IA generativa local y on-premise | Integradata";
 const description =
-  "Caso de estudio de Integradata: plataforma de IA generativa on-premise con RAG y fuentes citadas, probada en GPU con 460 solicitudes y 0 errores. Tus datos no salen de tu red.";
+  "Caso de estudio: IA generativa on-premise con RAG y fuentes citadas. 460 solicitudes sin errores en la prueba de carga. Tus datos no salen de tu red.";
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "IA generativa local y on-premise: caso de estudio",
+    "description": description,
+    "inLanguage": "es-CL",
+    "datePublished": "2026-12-09",
+    "author": {
+      "@type": "Organization",
+      "name": "Integradata",
+      "url": "https://integradata.cl/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Integradata",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://integradata.cl/logo.png"
+      }
+    },
+    "mainEntityOfPage": "https://integradata.cl/ia-local/",
+    "about": [
+      "IA generativa",
+      "On-premise",
+      "RAG",
+      "vLLM"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://integradata.cl/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "IA generativa local",
+        "item": "https://integradata.cl/ia-local/"
+      }
+    ]
+  }
+];
 ---
 
-<BaseLayout title={title} description={description} homePrefix="/">
+<BaseLayout title={title} description={description} homePrefix="/" schema={schema}>
   <main id="contenido" class="container" style="padding-top: 14px;">
     <IaHero client:load etiqueta={etiqueta} />
 
