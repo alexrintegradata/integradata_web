@@ -2,9 +2,10 @@
 @font-face {
   font-family: "Manrope Fallback";
   src: local("Arial");
-  size-adjust: 104%;
-  ascent-override: 101%;
-  descent-override: 28%;
+  /* Medido en el navegador: Manrope es ~1 % más ancha que Arial; alto de línea 1,37 em. */
+  size-adjust: 101%;
+  ascent-override: 105.5%;
+  descent-override: 29.7%;
   line-gap-override: 0%;
 }
 
@@ -83,7 +84,6 @@ body::before {
   background:
     radial-gradient(34rem 34rem at 18% 72%, rgba(104, 168, 255, 0.16) 0%, rgba(104, 168, 255, 0) 74%),
     radial-gradient(30rem 30rem at 78% 56%, rgba(128, 188, 255, 0.14) 0%, rgba(128, 188, 255, 0) 72%);
-  filter: blur(10px);
 }
 
 .container {
@@ -92,28 +92,28 @@ body::before {
   padding-inline: clamp(16px, 4vw, 64px);
 }
 
+/* Halos con degradado radial en vez de filter: blur (mucho más barato al hacer scroll en celular). */
 .page-glow {
   position: fixed;
   z-index: -1;
   pointer-events: none;
-  filter: blur(80px);
-  opacity: 0.25;
+  opacity: 0.35;
 }
 
 .glow-a {
-  width: 380px;
-  height: 380px;
-  left: -120px;
-  top: -120px;
-  background: #95bcff;
+  width: 640px;
+  height: 640px;
+  left: -260px;
+  top: -260px;
+  background: radial-gradient(closest-side, #95bcff, transparent);
 }
 
 .glow-b {
-  width: 380px;
-  height: 380px;
-  right: -120px;
-  bottom: -120px;
-  background: #88d8ff;
+  width: 640px;
+  height: 640px;
+  right: -260px;
+  bottom: -260px;
+  background: radial-gradient(closest-side, #88d8ff, transparent);
 }
 
 .header {

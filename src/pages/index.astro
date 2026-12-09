@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/tailwind.css";
-import MarketingHero from "../components/react/MarketingHero";
+import MarketingHero from "../components/MarketingHero.astro";
 import CompetenciasBento from "../components/react/CompetenciasBento";
 import DevSection from "../components/react/DevSection";
 import SaboccTeaser from "../components/react/SaboccTeaser";
@@ -28,7 +28,7 @@ const faqSchema = {
   <div class="page-glow glow-b"></div>
 
   <main id="contenido">
-    <MarketingHero client:load />
+    <MarketingHero />
 
     <section class="ticker">
       <div class="ticker-track">

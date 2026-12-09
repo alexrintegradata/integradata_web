@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/tailwind.css";
-import IaHero from "../../components/react/ia/IaHero";
+import IaHero from "../../components/ia/IaHero.astro";
 import StatsBand from "../../components/react/ia/StatsBand";
 import PillarsBento from "../../components/react/ia/PillarsBento";
 import ArchitectureBeam from "../../components/react/ia/ArchitectureBeam";
@@ -65,7 +65,7 @@ const schema = [
 
 <BaseLayout title={title} description={description} homePrefix="/" schema={schema}>
   <main id="contenido" class="container" style="padding-top: 14px;">
-    <IaHero client:load etiqueta={etiqueta} />
+    <IaHero etiqueta={etiqueta} />
 
     <section id="resultados" class="section">
       <div class="section-head" data-reveal>
