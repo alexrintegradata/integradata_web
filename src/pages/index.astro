@@ -1,5 +1,22 @@
 ﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/tailwind.css";
+import MetricGrid from "../components/react/MetricGrid";
+import ServicesGrid from "../components/react/ServicesGrid";
+import ProcessTimeline from "../components/react/ProcessTimeline";
+import AboutCards from "../components/react/AboutCards";
+import FaqAccordion from "../components/react/FaqAccordion";
+import { metrics, services, steps, about, faqs } from "../data/home";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.schema }
+  }))
+};
 ---
 
 <BaseLayout preloadImage="/agua.jpg">
@@ -165,23 +182,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
         <a class="btn btn-ghost" href="#proceso">Ver metodología</a>
       </div>
-      <div class="metric-grid" data-reveal>
-        <article class="metric-card">
-          <strong data-counter="85">0</strong>
-          <p>Reducción potencial de trabajo manual repetitivo</p>
-        </article>
-        <article class="metric-card">
-          <strong data-counter="3">0</strong>
-          <p>Etapas clave en nuestro proceso ETL</p>
-        </article>
-        <article class="metric-card">
-          <strong data-counter="100">0</strong>
-          <p>Soluciones diseñadas según objetivos del cliente</p>
-        </article>
-        <article class="metric-card">
-          <strong data-counter="24">0</strong>
-          <p>Decisiones más rápidas con información consolidada</p>
-        </article>
+      <div>
+        <MetricGrid client:visible items={metrics} />
       </div>
     </section>
 
@@ -190,36 +192,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="kicker">Qué hacemos</p>
         <h2>Soluciones para convertir datos en ventaja competitiva</h2>
       </div>
-      <div class="service-list">
-        <article class="service-item" data-reveal>
-          <span>01</span>
-          <div>
-            <h3>Data Analytics y Reportería</h3>
-            <p>Dashboards interactivos y KPIs accionables para ventas, asistencia, productividad y control operacional.</p>
-          </div>
-        </article>
-        <article class="service-item" data-reveal>
-          <span>02</span>
-          <div>
-            <h3>Gestión e Integración de Datos</h3>
-            <p>Procesos ETL para extraer, limpiar, transformar y cargar datos desde ERP, CRM, APIs, planillas y bases de datos.</p>
-          </div>
-        </article>
-        <article class="service-item" data-reveal>
-          <span>03</span>
-          <div>
-            <h3>Desarrollo y Automatización a Medida</h3>
-            <p>Aplicaciones y paneles para sistematizar flujos internos, eliminar tareas manuales y escalar sin fricción.</p>
-          </div>
-        </article>
-        <article class="service-item" data-reveal>
-          <span>04</span>
-          <div>
-            <h3>Analítica con Inteligencia Artificial</h3>
-            <p>Capa de IA para resumir resultados, detectar patrones y apoyar decisiones estratégicas con contexto del negocio.</p>
-          </div>
-        </article>
-      </div>
+      <ServicesGrid items={services} />
     </section>
 
     <section id="proceso" class="section container process">
@@ -227,23 +200,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="kicker">Cómo trabajamos</p>
         <h2>Implementación en 3 pasos simples y efectivos</h2>
       </div>
-      <div class="steps">
-        <article class="step-card" data-reveal>
-          <span>01</span>
-          <h3>Levantamiento y diagnóstico</h3>
-          <p>Mapeamos fuentes de datos, cuellos de botella y objetivos de cada área para diseñar una arquitectura útil para el negocio.</p>
-        </article>
-        <article class="step-card" data-reveal>
-          <span>02</span>
-          <h3>Integración y transformación ETL</h3>
-          <p>Consolidamos la información, estandarizamos reglas y dejamos datos consistentes listos para explotar en reportería.</p>
-        </article>
-        <article class="step-card" data-reveal>
-          <span>03</span>
-          <h3>Visualización y mejora continua</h3>
-          <p>Entregamos tableros claros para seguimiento en tiempo real y optimizamos continuamente según resultados.</p>
-        </article>
-      </div>
+      <ProcessTimeline client:visible items={steps} />
     </section>
 
     <section id="nosotros" class="section container">
@@ -251,20 +208,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="kicker">Quiénes somos</p>
         <h2>Tu partner tecnológico para crecer con orden y claridad</h2>
       </div>
-      <div class="cards-3">
-        <article class="info-card" data-reveal>
-          <h3>Misión</h3>
-          <p>Mejorar el desempeño y la rentabilidad de las organizaciones mediante inteligencia de negocio y soluciones tecnológicas personalizadas.</p>
-        </article>
-        <article class="info-card" data-reveal>
-          <h3>Visión</h3>
-          <p>Ser referentes en soluciones innovadoras y efectivas para pymes y empresas que buscan decisiones basadas en información confiable.</p>
-        </article>
-        <article class="info-card" data-reveal>
-          <h3>Valores</h3>
-          <p>Innovación, transparencia, mejora continua, trabajo colaborativo y compromiso real con cada cliente.</p>
-        </article>
-      </div>
+      <AboutCards client:visible items={about} />
     </section>
 
     <section id="testimonios" class="section container testimonials">
@@ -335,24 +279,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="kicker">Preguntas frecuentes</p>
         <h2>Respuestas claras antes de comenzar</h2>
       </div>
-      <div class="faq-list" data-reveal>
-        <details open>
-          <summary>¿Qué tipo de empresas pueden trabajar con Integradata?</summary>
-          <p>Trabajamos con pymes y empresas que tienen procesos manuales, información dispersa y necesidad de mayor control y visibilidad.</p>
-        </details>
-        <details>
-          <summary>¿Debo cambiar todos mis sistemas actuales?</summary>
-          <p>No. Nuestra propuesta se integra a tus herramientas actuales y las conecta para que tus datos fluyan de forma ordenada.</p>
-        </details>
-        <details>
-          <summary>¿Cuánto tarda una implementación?</summary>
-          <p>Depende del alcance. Normalmente iniciamos con un diagnóstico y un primer entregable funcional en pocas semanas.</p>
-        </details>
-        <details>
-          <summary>¿Pueden crear dashboards por área?</summary>
-          <p>Sí. Diseñamos tableros específicos para gerencia, área comercial, operaciones, RR. HH. y cualquier unidad que requiera seguimiento.</p>
-        </details>
-      </div>
+      <FaqAccordion client:visible items={faqs} />
     </section>
 
     <section id="contacto" class="section container contact-cta" data-reveal>
@@ -367,58 +294,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </section>
   </main>
 
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Qué tipo de empresas pueden trabajar con Integradata?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Trabajamos con pymes y empresas en Chile que tienen procesos manuales, información dispersa y necesidad de mayor control y visibilidad operacional."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Debo cambiar todos mis sistemas actuales?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Integradata se integra a tus herramientas actuales (ERP, CRM, APIs y planillas) y las conecta para que tus datos fluyan de forma ordenada."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto tarda una implementación?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende del alcance. Normalmente iniciamos con un diagnóstico y un primer entregable funcional en pocas semanas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Pueden crear dashboards por área?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Diseñamos tableros específicos para gerencia, área comercial, operaciones, RR. HH. y cualquier unidad que requiera seguimiento."
-          }
-        }
-      ]
-    }
-  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script is:inline>
     const revealEls = document.querySelectorAll("[data-reveal]");
-    const counters = document.querySelectorAll("[data-counter]");
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reducedMotion) {
       revealEls.forEach((el) => el.classList.add("is-visible"));
-      counters.forEach((counter) => {
-        const value = counter.getAttribute("data-counter") || "0";
-        counter.textContent = value + (value === "85" || value === "100" ? "%" : "+");
-      });
     } else {
       const revealObserver = new IntersectionObserver(
         (entries, observer) => {
@@ -442,34 +325,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       revealEls.forEach((el) => revealObserver.observe(el));
 
-      const animateCounter = (node) => {
-        const target = Number(node.getAttribute("data-counter") || "0");
-        const suffix = target === 85 || target === 100 ? "%" : "+";
-        const duration = 1100;
-        const start = performance.now();
-
-        const frame = (now) => {
-          const progress = Math.min((now - start) / duration, 1);
-          const value = Math.floor(progress * target);
-          node.textContent = `${value}${suffix}`;
-          if (progress < 1) requestAnimationFrame(frame);
-        };
-
-        requestAnimationFrame(frame);
-      };
-
-      const counterObserver = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            animateCounter(entry.target);
-            observer.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.35 }
-      );
-
-      counters.forEach((counter) => counterObserver.observe(counter));
     }
 
     const featureCarousel = document.querySelector("[data-feature-carousel]");

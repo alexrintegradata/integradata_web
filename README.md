@@ -35,3 +35,15 @@ Se creo un agente especialista en web premium estilo Apple en:
 ## Template web
 
 `https://html.rometheme.net/bitelo/index.html`
+
+## React y componentes 21st.dev
+
+La portada usa islas de React dentro de Astro (`@astrojs/react`) con Tailwind v4 y `motion`.
+
+- `src/components/ui/`: piezas base adaptadas de 21st.dev (`number-ticker`, `spotlight-card`). Se copian y ajustan a mano, igual que con shadcn.
+- `src/components/react/`: secciones de la portada (métricas, servicios, proceso, nosotros, FAQ).
+- `src/data/home.ts`: textos de esas secciones. El FAQ del JSON-LD sale de aquí.
+- `src/styles/tailwind.css`: Tailwind sin preflight, para no pisar `global.css`. Como `global.css` va sin capa, sus reglas por etiqueta (por ejemplo `h3 { margin: 0 }`) ganan a las utilidades; en esos casos se usa `!` (por ejemplo `!mb-2`).
+- Alias `@/` apunta a `src/`.
+
+Para sumar un componente de 21st.dev: copiar su código a `src/components/ui/`, cambiar `framer-motion` por `motion/react`, ajustar colores a `brand` y usarlo con `client:visible` si necesita interacción.

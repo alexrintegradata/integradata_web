@@ -11,8 +11,21 @@
     "deploy": "astro build && firebase deploy --only hosting --project proyecto-rag-scrapia"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.7.2",
-    "superstatic": "^11.0.0"
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "superstatic": "^11.0.0",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
   }
 }

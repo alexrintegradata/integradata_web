@@ -1,0 +1,19 @@
+/*
+ * Tailwind v4 solo con tema y utilidades: sin preflight, para no pisar global.css.
+ * Los componentes React (src/components/ui) usan estas utilidades.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-brand: #2e63df;
+  --color-brand-2: #1e53ce;
+  --color-ink: #20232a;
+  --color-muted: #636a75;
+  --color-line: #d8d8d8;
+  --color-card: #f3f3f3;
+  --color-surface: #f7f7f7;
+  --font-sans: "Manrope", sans-serif;
+  --ease-main: cubic-bezier(0.22, 1, 0.36, 1);
+}
