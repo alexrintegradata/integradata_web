@@ -17,3 +17,7 @@
   --font-sans: "Manrope", sans-serif;
   --ease-main: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Carpetas fuera de git (propuestas privadas): Tailwind v4 ignora lo que está en .gitignore. */
+@source "../private";
+@source "../pages/propuesta";

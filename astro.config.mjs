@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://integradata.cl",
-  integrations: [sitemap(), react()],
+  integrations: [sitemap({ filter: (page) => !page.includes("/propuesta/") }), react()],
   vite: {
     plugins: [tailwindcss()]
   },

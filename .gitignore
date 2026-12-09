@@ -2,3 +2,7 @@ node_modules
 dist
 .firebase
 .astro
+
+# Propuestas privadas: no van al repo (es público). Se despliegan desde este equipo.
+src/pages/propuesta/
+src/private/
