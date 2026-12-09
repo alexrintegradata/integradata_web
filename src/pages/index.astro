@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/tailwind.css";
 import HeroDevice from "../components/react/HeroDevice";
+import CaseTeaser from "../components/react/CaseTeaser";
 import MetricGrid from "../components/react/MetricGrid";
 import ServicesGrid from "../components/react/ServicesGrid";
 import ProcessTimeline from "../components/react/ProcessTimeline";
@@ -197,6 +198,14 @@ const faqSchema = {
         <h2>Soluciones para convertir datos en ventaja competitiva</h2>
       </div>
       <ServicesGrid items={services} />
+    </section>
+
+    <section id="casos" class="section container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Casos de éxito</p>
+        <h2>Inteligencia artificial que se queda en casa</h2>
+      </div>
+      <CaseTeaser client:visible />
     </section>
 
     <section id="proceso" class="section container process">

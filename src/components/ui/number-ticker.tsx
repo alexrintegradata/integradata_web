@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 import { useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 
-type Props = { value: number; suffix?: string; className?: string };
+type Props = { value: number; prefix?: string; suffix?: string; className?: string };
 
-export function NumberTicker({ value, suffix = "", className }: Props) {
+export function NumberTicker({ value, prefix = "", suffix = "", className }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
   const motionValue = useMotionValue(0);
@@ -19,15 +19,15 @@ export function NumberTicker({ value, suffix = "", className }: Props) {
   useEffect(
     () =>
       spring.on("change", (latest) => {
-        if (ref.current) ref.current.textContent = `${Math.round(latest)}${suffix}`;
+        if (ref.current) ref.current.textContent = `${prefix}${Math.round(latest).toLocaleString("es-CL")}${suffix}`;
       }),
-    [spring, suffix]
+    [spring, prefix, suffix]
   );
 
   // Sin JS o con movimiento reducido se ve el valor final.
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
-      {reduce || !inView ? `${value}${suffix}` : `0${suffix}`}
+      {reduce || !inView ? `${prefix}${value.toLocaleString("es-CL")}${suffix}` : `${prefix}0${suffix}`}
     </span>
   );
 }
